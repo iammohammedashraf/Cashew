@@ -9,6 +9,7 @@ import 'package:budget/pages/onBoardingPage.dart';
 import 'package:budget/struct/databaseGlobal.dart';
 import 'package:budget/struct/languageMap.dart';
 import 'package:budget/struct/settings.dart';
+import 'package:budget/widgets/settingsContainers.dart';
 import 'package:budget/widgets/button.dart';
 import 'package:budget/widgets/framework/popupFramework.dart';
 import 'package:budget/widgets/moreIcons.dart';
@@ -532,6 +533,13 @@ class AboutPageState extends State<AboutPage> {
           ),
         ),
         SliverToBoxAdapter(child: SizedBox(height: 20)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsetsDirectional.symmetric(
+                horizontal: fullScreenLayout ? 0 : 7.5),
+            child: DebugLoggingSwitch(),
+          ),
+        ),
       ],
       listWidgets: fullScreenLayout
           ? [
@@ -1103,6 +1111,28 @@ class AboutInfoBox extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+// A quiet switch for the console logging flag that lives behind the debug page
+// otherwise. Default off: logging prints on every database call.
+class DebugLoggingSwitch extends StatelessWidget {
+  const DebugLoggingSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsContainerSwitch(
+      title: "Debug Logging",
+      description:
+          "Print database and sync activity to the console. Leave this off unless you are reading the logs; it slows the app down.",
+      onSwitched: (value) {
+        updateSettings("logging", value, updateGlobalState: true);
+      },
+      initialValue: appStateSettings["logging"] == true,
+      icon: appStateSettings["outlinedIcons"]
+          ? Icons.bug_report_outlined
+          : Icons.bug_report_rounded,
     );
   }
 }
