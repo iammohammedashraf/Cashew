@@ -683,7 +683,33 @@ class BudgetSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TotalSpentToggle();
+    return Column(
+      children: [
+        TotalSpentToggle(),
+        AnimatedBudgetContainerToggle(),
+      ],
+    );
+  }
+}
+
+class AnimatedBudgetContainerToggle extends StatelessWidget {
+  const AnimatedBudgetContainerToggle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsContainerSwitch(
+      title: "Animated Budget Containers",
+      description:
+          "Ease the progress fill on budget cards. Turning it off makes the fill instant and can noticeably speed up pages with many budgets.",
+      onSwitched: (value) {
+        updateSettings("animatedBudgetContainers", value,
+            updateGlobalState: true, pagesNeedingRefresh: [0, 1, 2]);
+      },
+      initialValue: appStateSettings["animatedBudgetContainers"] != false,
+      icon: appStateSettings["outlinedIcons"]
+          ? Icons.animation_outlined
+          : Icons.animation_rounded,
+    );
   }
 }
 

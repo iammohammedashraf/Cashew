@@ -25,6 +25,7 @@ Future<Map<String, dynamic>> getDefaultPreferences() async {
     "use24HourFormat": "system", //system, 12-hour, 24-hour
     "numberCountUpAnimation": true,
     "appAnimations": AppAnimations.all.index,
+    "animatedBudgetContainers": true,
     "showFAQAndHelpLink": true,
     "showExtraInfoText": true,
     "selectedWalletPk": "0",

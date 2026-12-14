@@ -882,10 +882,17 @@ class _AnimatedProgressState extends State<AnimatedProgress> {
             widget.percent <= 0
         ? 0
         : widget.percent;
+    // Turning this off keeps the progress fill instant instead of easing it in,
+    // which is the expensive part when a page holds many budget cards.
+    final bool animate = appStateSettings["animatedBudgetContainers"] != false;
+    final Duration progressAnimationDuration =
+        animate ? const Duration(milliseconds: 1500) : Duration.zero;
+    final Duration fadeAnimationDuration =
+        animate ? const Duration(milliseconds: 500) : Duration.zero;
     return Stack(
       children: [
         AnimatedFractionallySizedBox(
-          duration: Duration(milliseconds: 1500),
+          duration: progressAnimationDuration,
           curve: Curves.easeInOutCubic,
           heightFactor: 1,
           widthFactor: animateIn ? (percent > 100 ? 1 : percent / 100) : 0,
@@ -900,9 +907,9 @@ class _AnimatedProgressState extends State<AnimatedProgress> {
               // there are no other shared category entries from other users - it is all by the current user
               AnimatedOpacity(
                 opacity: widget.otherPercent >= 99.99999 ? 0 : 1,
-                duration: Duration(milliseconds: 500),
+                duration: fadeAnimationDuration,
                 child: AnimatedFractionallySizedBox(
-                  duration: Duration(milliseconds: 1500),
+                  duration: progressAnimationDuration,
                   curve: Curves.easeInOutCubic,
                   heightFactor: 1,
                   widthFactor: animateIn
@@ -927,7 +934,7 @@ class _AnimatedProgressState extends State<AnimatedProgress> {
                           ? 1
                           : 0
                       : 0,
-                  duration: Duration(milliseconds: 500),
+                  duration: fadeAnimationDuration,
                   child: widget.getPercentText!(
                     darkenPastel(widget.color, amount: 0.6),
                   ),
@@ -940,7 +947,7 @@ class _AnimatedProgressState extends State<AnimatedProgress> {
         percent / 100 < 0.05
             ? AnimatedContainer(
                 curve: Curves.easeInOutCubic,
-                duration: Duration(milliseconds: 1500),
+                duration: progressAnimationDuration,
                 width: animateIn
                     ? percent / 100 <= 0
                         ? 0
