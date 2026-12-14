@@ -103,6 +103,61 @@ class TransactionCategoryNameLabel extends StatelessWidget {
   }
 }
 
+// Puts the time of the transaction after a label, when the setting is on.
+// The entry itself only shows the day, in a date divider, so this is the only
+// place the time of a transaction is visible in a list.
+class TransactionTimeLabel extends StatelessWidget {
+  const TransactionTimeLabel({
+    required this.transaction,
+    required this.fontSize,
+    super.key,
+  });
+  final Transaction transaction;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 6),
+      child: TextFont(
+        text: getWordedTime(
+          Localizations.localeOf(context).toString(),
+          transaction.dateCreated,
+        ),
+        fontSize: fontSize - 2,
+        textColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
+        maxLines: 1,
+        overflow: TextOverflow.fade,
+        softWrap: false,
+      ),
+    );
+  }
+}
+
+class TransactionLabelWithTime extends StatelessWidget {
+  const TransactionLabelWithTime({
+    required this.label,
+    required this.transaction,
+    required this.fontSize,
+    super.key,
+  });
+  final Widget label;
+  final Transaction transaction;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    if (appStateSettings["showTransactionTime"] != true) return label;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: label),
+        TransactionTimeLabel(transaction: transaction, fontSize: fontSize),
+      ],
+    );
+  }
+}
+
 Future<String> getTransactionLabel(Transaction transaction,
     {TransactionCategory? category}) async {
   if (transaction.name.trim() == "") {

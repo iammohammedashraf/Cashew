@@ -204,6 +204,7 @@ Future<Map<String, dynamic>> getDefaultPreferences() async {
     "previewDemo": false,
     "purchaseID": null,
     "showAccountLabelTagInTransactionEntry": false,
+    "showTransactionTime": false,
     "showCurrencyLabel": false,
     "showTransactionsMonthlySpendingSummary": true,
     "showTransactionsBalanceTransferTab": true,

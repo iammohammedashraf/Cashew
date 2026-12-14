@@ -332,7 +332,29 @@ class TransactionsSettings extends StatelessWidget {
         ShowTransactionsMonthlySpendingSummarySettingToggle(),
         ShowTransactionsBalanceTransferTabSettingToggle(),
         LargeTransactionEntrySetting(),
+        ShowTransactionTimeSetting(),
       ],
+    );
+  }
+}
+
+class ShowTransactionTimeSetting extends StatelessWidget {
+  const ShowTransactionTimeSetting({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsContainerSwitch(
+      title: "Show Transaction Time",
+      description:
+          "Show the time of each transaction after its name or category in transaction lists.",
+      onSwitched: (value) {
+        updateSettings("showTransactionTime", value,
+            updateGlobalState: true, pagesNeedingRefresh: [0, 1, 2, 3]);
+      },
+      initialValue: appStateSettings["showTransactionTime"] == true,
+      icon: appStateSettings["outlinedIcons"]
+          ? Icons.schedule_outlined
+          : Icons.schedule_rounded,
     );
   }
 }

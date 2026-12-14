@@ -378,19 +378,27 @@ class TransactionEntry extends StatelessWidget {
       }
 
       double fontSize = getIsFullScreen(context) == false ? 15.5 : 16.5;
-      Widget transactionLabel = TransactionLabel(
-        fontSize: fontSize,
+      Widget transactionLabel = TransactionLabelWithTime(
         transaction: transaction,
-        category: category,
+        fontSize: fontSize,
+        label: TransactionLabel(
+          fontSize: fontSize,
+          transaction: transaction,
+          category: category,
+        ),
       );
       Widget transactionName = TransactionTitleNameLabel(
         transaction: transaction,
         fontSize: fontSize,
       );
-      Widget transactionCategoryName = TransactionCategoryNameLabel(
-        fontSize: fontSize - 2,
+      Widget transactionCategoryName = TransactionLabelWithTime(
         transaction: transaction,
-        category: category,
+        fontSize: fontSize - 2,
+        label: TransactionCategoryNameLabel(
+          fontSize: fontSize - 2,
+          transaction: transaction,
+          category: category,
+        ),
       );
       Widget tags = TransactionEntryTag(
         transaction: transaction,
