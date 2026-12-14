@@ -85,7 +85,9 @@ jobs:
         run: |
           set -euo pipefail
           APK=budget/build/app/outputs/flutter-apk/app-release.apk
-          NAME="cashew-5.4.3+416-arm64-personal.apk"
+          VERSION=$(grep -m1 '^version:' budget/pubspec.yaml | awk '{print $2}')
+          NAME="cashew-${VERSION}-arm64-personal.apk"
+          echo "asset name: $NAME"
           API="https://api.github.com/repos/$GITHUB_REPOSITORY"
           AUTH="Authorization: Bearer $GH_TOKEN"
           ID=$(curl -sS -H "$AUTH" "$API/releases?per_page=100" | jq -r '.[] | select(.tag_name=="v5.4.3-personal") | .id' | head -1)
