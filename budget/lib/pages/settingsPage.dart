@@ -11,6 +11,7 @@ import 'package:budget/pages/homePage/homePageNetWorth.dart';
 import 'package:budget/pages/objectivesListPage.dart';
 import 'package:budget/pages/premiumPage.dart';
 import 'package:budget/pages/transactionsListPage.dart';
+import 'package:budget/pages/transactionsSearchPage.dart';
 import 'package:budget/pages/upcomingOverdueTransactionsPage.dart';
 import 'package:budget/struct/currencyFunctions.dart';
 import 'package:budget/struct/defaultPreferences.dart';
@@ -604,6 +605,32 @@ class SettingsPageContent extends StatelessWidget {
           icon: appStateSettings["outlinedIcons"]
               ? Icons.ballot_outlined
               : Icons.ballot_rounded,
+        ),
+
+        SettingsContainerOpenPage(
+          openPage: TransactionsListPage(),
+          title: "all-transactions".tr(),
+          icon: appStateSettings["outlinedIcons"]
+              ? Icons.list_alt_outlined
+              : Icons.list_alt_rounded,
+        ),
+
+        SettingsContainerOpenPage(
+          openPage: TransactionsSearchPage(),
+          title: "search-transactions".tr(),
+          icon: appStateSettings["outlinedIcons"]
+              ? Icons.search
+              : Icons.search_rounded,
+        ),
+
+        SettingsContainer(
+          title: "faq".tr(),
+          icon: appStateSettings["outlinedIcons"]
+              ? Icons.help_outline
+              : Icons.help_rounded,
+          onTap: () {
+            openUrl("https://cashewapp.web.app/faq.html");
+          },
         ),
 
         SettingsHeader(title: "import-and-export".tr()),
