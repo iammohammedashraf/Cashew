@@ -331,7 +331,28 @@ class TransactionsSettings extends StatelessWidget {
         NetSpendingDayTotalSetting(),
         ShowTransactionsMonthlySpendingSummarySettingToggle(),
         ShowTransactionsBalanceTransferTabSettingToggle(),
+        LargeTransactionEntrySetting(),
       ],
+    );
+  }
+}
+
+class LargeTransactionEntrySetting extends StatelessWidget {
+  const LargeTransactionEntrySetting({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsContainerSwitch(
+      title: "Large Transaction Entry".tr(),
+      description: "Show more information in a transaction entry".tr(),
+      onSwitched: (value) {
+        updateSettings("nonCompactTransactions", value,
+            updateGlobalState: true, pagesNeedingRefresh: [0, 1, 2, 3]);
+      },
+      initialValue: appStateSettings["nonCompactTransactions"] == true,
+      icon: appStateSettings["outlinedIcons"]
+          ? Icons.web_asset_outlined
+          : Icons.web_asset_rounded,
     );
   }
 }
