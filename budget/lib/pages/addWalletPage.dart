@@ -1,6 +1,7 @@
 import 'package:budget/database/tables.dart';
 import 'package:budget/functions.dart';
 import 'package:budget/pages/addTransactionPage.dart';
+import 'package:budget/pages/correctTotalBalancePage.dart';
 import 'package:budget/pages/editWalletsPage.dart';
 import 'package:budget/pages/settingsPage.dart';
 import 'package:budget/struct/currencyFunctions.dart';
@@ -523,13 +524,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                               onTap: () async {
                                 // Save any changes made to the wallet
                                 await addWallet(popContext: false);
-                                TransactionWallet wallet =
-                                    await createTransactionWallet();
-                                openBottomSheet(
-                                  context,
-                                  fullSnap: true,
-                                  CorrectBalancePopup(wallet: wallet),
-                                );
+                                pushRoute(context, CorrectTotalBalancePage());
                               },
                               title: "correct-total-balance".tr(),
                               icon: appStateSettings["outlinedIcons"]
