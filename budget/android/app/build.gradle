@@ -21,10 +21,21 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
+// The compare variant: an otherwise identical build under its own application ID, so it can
+// sit next to the store version on one phone. It is on only when the build sets the Gradle
+// project property cashewCompare=true (the CI compare job appends it to gradle.properties in
+// the runner); every other build, including the personal build, is unchanged.
+def cashewCompare = (project.findProperty('cashewCompare') ?: 'false').toString() == 'true'
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-apply plugin: 'com.google.gms.google-services'
+if (!cashewCompare) {
+    // google-services.json registers com.budget.tracker_app only, so the plugin has no client
+    // for the compare variant's package and would fail that build. The compare build skips the
+    // plugin; its Firebase options still come from lib/firebase_options.dart at runtime.
+    apply plugin: 'com.google.gms.google-services'
+}
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
@@ -47,6 +58,16 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
+        if (cashewCompare) {
+            // Its own install identity, so it coexists with the store app and with the
+            // personal build instead of replacing either of them.
+            applicationId "com.budget.tracker_app.personal"
+            // Unmistakably above the personal build's 417, so it installs as a newer app.
+            versionCode 418
+            manifestPlaceholders = [appLabel: "Cashew Personal"]
+        } else {
+            manifestPlaceholders = [appLabel: "Cashew"]
+        }
     }
 
     lintOptions {
