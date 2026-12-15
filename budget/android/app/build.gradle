@@ -27,10 +27,16 @@ if (flutterVersionName == null) {
 // the runner); every other build, including the personal build, is unchanged.
 def cashewCompare = (project.findProperty('cashewCompare') ?: 'false').toString() == 'true'
 
+// The M08 variant: the same app under a third install identity, so the corrected total balance
+// page can be installed next to the store app and next to both personal builds and judged on
+// its own. It is on only when the build sets cashewM08=true, which the CI M08 job appends to
+// gradle.properties in the runner; no other build is affected.
+def cashewM08 = (project.findProperty('cashewM08') ?: 'false').toString() == 'true'
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-if (!cashewCompare) {
+if (!cashewCompare && !cashewM08) {
     // google-services.json registers com.budget.tracker_app only, so the plugin has no client
     // for the compare variant's package and would fail that build. The compare build skips the
     // plugin; its Firebase options still come from lib/firebase_options.dart at runtime.
@@ -65,6 +71,11 @@ android {
             // Unmistakably above the personal build's 417, so it installs as a newer app.
             versionCode 418
             manifestPlaceholders = [appLabel: "Cashew Personal"]
+        } else if (cashewM08) {
+            applicationId "com.budget.tracker_app.m08"
+            // Above the compare build's 418, so Android treats it as the newest of the three.
+            versionCode 419
+            manifestPlaceholders = [appLabel: "Cashew M08"]
         } else {
             manifestPlaceholders = [appLabel: "Cashew"]
         }
