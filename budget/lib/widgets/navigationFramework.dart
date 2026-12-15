@@ -10,6 +10,7 @@ import 'package:budget/pages/addBudgetPage.dart';
 import 'package:budget/pages/addCategoryPage.dart';
 import 'package:budget/pages/addObjectivePage.dart';
 import 'package:budget/pages/addTransactionPage.dart';
+import 'package:budget/pages/correctTotalBalancePage.dart';
 import 'package:budget/pages/addWalletPage.dart';
 import 'package:budget/pages/autoTransactionsPageEmail.dart';
 import 'package:budget/pages/budgetsListPage.dart';
@@ -594,26 +595,8 @@ class AddMoreThingsPopup extends StatelessWidget {
                   ),
                 );
               } else if (selection == "correct-total-balance") {
-                TransactionWallet? wallet =
-                    Provider.of<AllWallets>(context, listen: false)
-                        .indexedByPk[appStateSettings["selectedWalletPk"]];
-                if (Provider.of<AllWallets>(context, listen: false)
-                        .list
-                        .length >
-                    1) {
-                  wallet = await selectWalletPopup(
-                    context,
-                    allowEditWallet: true,
-                  );
-                }
-                if (wallet != null) {
-                  popRoute(context);
-                  openBottomSheet(
-                    context,
-                    fullSnap: true,
-                    CorrectBalancePopup(wallet: wallet),
-                  );
-                }
+                popRoute(context);
+                pushRoute(null, CorrectTotalBalancePage());
               }
             },
             getLabel: (String selection) {
