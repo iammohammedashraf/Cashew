@@ -2,7 +2,10 @@ name: Build personal release APK
 
 on:
   push:
-    branches: [personal-build]
+    # The M08 branch is listed so its own pushes can build and publish the M08 asset. Only the
+    # build-m08 job runs for those pushes, because its commits carry the [m08-variant] marker and
+    # the other two jobs skip any push that does. Remove this branch once M08 is settled.
+    branches: [personal-build, m08-balance-page]
   workflow_dispatch:
     inputs:
       build:
